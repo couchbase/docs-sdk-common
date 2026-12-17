@@ -87,7 +87,7 @@ You may want to look at one of the self-managed installation options:
 
 * xref:{version-server}@server:install:get-started.adoc[Deployment overview]
 * xref:{version-server}@server:install:getting-started-docker.adoc[Docker Install]
-* xref:operator::overview.adoc[Couchbase Autonomous Operator]
+* xref:operator::overview.adoc[Couchbase Kubernetes Operator]
 ** xref:operator::install-kubernetes.adoc[Kubernetes]
 ** xref:operator::install-openshift.adoc[Openshift]
 * xref:{version-server}server:cloud:couchbase-cloud-deployment.adoc[Cloud Marketplace]:
@@ -263,7 +263,7 @@ Cloud Native Gateway (CNG)::
 --
 // tag::cng[]
 Couchbase's large number of ports across the URLs of many services can be proxied by using a `couchbase2://` endpoint as the connection string --
-compatible with recent versions of xref:operator:ROOT:concept-cloud-native-gateway.adoc[Couchbase Autonomous Operator] or xref:cloud-native-gateway:intro:about-cng.adoc[install alongside self-managed Server]:
+compatible with recent versions of xref:operator:ROOT:concept-cloud-native-gateway.adoc[Couchbase Kubernetes Operator] or xref:cloud-native-gateway:intro:about-cng.adoc[install alongside self-managed Server]:
 // end::cng[]
 
 [source,scala]
