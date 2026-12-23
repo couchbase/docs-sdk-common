@@ -29,6 +29,7 @@ If the certificate is valid, the user under whose identity the client is running
 If the assigned roles are appropriate for the level of access requested to the specified resource, access is granted.
 
 For a more detailed conceptual description of using certificates, see xref:{version-server}@server:learn:security/certificates.adoc[Certificates].
+For the root certificate of a Capella cluster, see xref:cloud:security:security-certificates.adoc[Capella Root Certificates].
 
 // end::cert-auth[]
 
