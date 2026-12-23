@@ -33,6 +33,44 @@ For a more detailed conceptual description of using certificates, see xref:{vers
 // end::cert-auth[]
 
 
+// tag::jwt-auth[]
+[#jwt-authentication]
+== JWT Authentication
+
+Your application can authenticate with a JSON Web Token (JWT) instead of a username and password.
+An identity provider issues the token, and Couchbase Server validates it.
+
+To use JWT authentication, you need:
+
+* A self-managed cluster that runs Couchbase Server Enterprise Edition 8.5 or later.
+* A JWT issuer configured on the cluster.
+See xref:server:manage:manage-security/configure-jwt-issuer.adoc[Configure a JWT Issuer].
+* A TLS connection.
+Use a connection string that starts with `couchbases://`.
+If the cluster's root certificate does not come from a well-known Certificate Authority (CA), configure the SDK to trust it.
+
+For more information about how Couchbase Server uses tokens, see xref:server:manage:manage-security/authenticate-using-jwt.adoc[Authenticate Using a JWT].
+If authentication fails, see xref:server:manage:manage-security/troubleshoot-jwt.adoc[Troubleshoot JWT Authentication].
+
+To connect, get a token from your identity provider and pass it to the SDK:
+
+// end::jwt-auth[]
+
+
+// tag::jwt-refresh[]
+[#replace-jwt]
+=== Replace a Token Before It Expires
+
+Your identity provider sets how long a token lasts.
+Operations fail after the token expires, so get a new token and set it on your application's cluster object before then.
+The SDK uses the new token for new requests, and re-authenticates its open Data Service connections.
+You do not need to reconnect or restart your application.
+
+To set a new token on a connected cluster object:
+
+// end::jwt-refresh[]
+
+
 // tag::ldap[]
 == LDAP
 
