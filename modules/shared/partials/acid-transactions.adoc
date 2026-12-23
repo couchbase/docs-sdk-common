@@ -181,6 +181,13 @@ These become an implementation detail, and you should not use these statements i
 
 The standard key-value operations are supported by the SDK: `Insert`, `Get`, `Replace`, `Remove`.
 
+// Server version for binary documents. An SDK that needs a different one sets it in its acid-transactions-attributes.adoc.
+ifndef::binary-transactions-version[:binary-transactions-version: 7.6.2]
+
+Documents in a transaction can be JSON or binary.
+For a binary document, use a binary transcoder when you insert, get, or replace it.
+Binary documents need Couchbase Server {binary-transactions-version} or later, and a transaction made up of key-value operations, without queries.
+
 Similarly, the majority of {sqlpp} (formerly N1QL) DML statements are permitted within a transaction. +
 Specifically: `INSERT`, `UPSERT`, `DELETE`, `UPDATE`, `MERGE`, `SELECT`.
 
