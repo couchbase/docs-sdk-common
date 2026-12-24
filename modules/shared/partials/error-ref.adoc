@@ -260,7 +260,8 @@ Raised when a macro was used which the server did not understand; KV Code: `0xd0
 
 === # 126 XattrInvalidKeyCombo
 
-Raised when a Sub-Document operation attempts to access multiple xattrs in one operation; KV Code: `0xcf`.
+Raised when a Sub-Document operation attempts to access more than one xattr key in one operation, on Couchbase Server versions earlier than 7.6.0; KV Code: `0xcf`.
+From Couchbase Server 7.6.0, one operation can access multiple xattr keys.
 
 === # 127 XattrUnknownVirtualAttribute
 

@@ -24,11 +24,23 @@ and efficient support for these data structures.
 
 Data structures in Couchbase are similar in concept to data structures in C# (.NET):
 
-* *Map* is like .NET `Dictionary<TKey, TValue>`, and is a key-value structure, where a value is accessed by using a key string.
-* *List* is like a .NET `List<TValue>` and is a sequential data structure.
+* *Map*: `PersistentDictionary<TValue>` is like a .NET `Dictionary<string, TValue>`, and is a key-value structure, where a value is accessed by using a key string.
+* *List*: `PersistentList<TValue>` is like a .NET `List<TValue>`, and is a sequential data structure.
 Values can be placed in the beginning or end of a list, and can be accessed using numeric indexes.
-* *Queue* is like a `IQueue` implementation which offers First In First Out (FIFO) semantics, allowing it to be used as a lightweight job queue.
-* *Set* is a wrapper over a `List<TValue>` which provides the ability to handle unique values.
+* *Queue*: `PersistentQueue<TValue>` is like a .NET `Queue<T>`, with First In First Out (FIFO) semantics.
+It accepts duplicate elements.
+* *Set*: `PersistentSet<TValue>` is like a .NET `HashSet<T>`, and holds unique values.
+
+`PersistentQueue` is a thin wrapper over xref:concept-docs:subdocument-operations.adoc[sub-document operations] on a JSON array in one document.
+`EnqueueAsync` adds an element to the end of the array.
+`DequeueAsync` reads the first element, then removes it.
+If another client changes the document between the two steps, `DequeueAsync` retries.
+By default, it retries up to 10 times, within the key-value timeout.
+If the last retry fails, it throws a `CouchbaseException`.
+To change the number of retries, set `CasMismatchRetries` in the `QueueOptions` that you pass to the `Queue` method.
+
+`PeekAsync` and `DequeueAsync` are separate operations.
+When several clients share a queue, `DequeueAsync` can return a different element from the one `PeekAsync` returned.
 
 // tag::structures-2[]
 These data structures are stored as JSON documents in Couchbase, and can therefore be accessed both using the Query Service and normal key-value operations.
@@ -37,13 +49,14 @@ Data structures can also be manipulated using the traditional sub-document and f
 Using the data structures API may help your application in two ways:
 
 * *Simplicity*: Data structures provide high level operations by which you can deal with documents as if they were container data structures.
-Adding an item to a dictionary is expressed as `MapAdd`, rather than retrieving the entire document, modifying it locally, and then saving it back to the server.
+Adding an item to a map takes one method call, rather than retrieving the entire document, modifying it locally, and then saving it back to the server.
 * *Efficiency*: Data structure operations don't transfer the entire document across the network.
 Only the relevant data is exchanged between client and server, allowing for less network overhead and shorter latency.
 
 // end::structures-2[]
 
-NOTE: Besides the `IBucket` level data structure methods, there is a new namespace called `Couchbase.Collections` which contains implementations of some of the core interfaces in `System.Collection.Generics` such as `ISet<TValue>`, `IList<TValue>`, `IDictionary<Tkey, TValue>` and a `CouchbaseQueue` class.
-See section <<couchbase-collections,The Couchbase.Collections Namespace>> below for more details.
+NOTE: The data structure classes are in the `Couchbase.DataStructures` namespace.
+To get a data structure, call the `Dictionary`, `List`, `Queue`, or `Set` extension method from the `Couchbase.KeyValue` namespace on a collection, with the ID of the document that stores it.
+For more information, see the https://docs.couchbase.com/sdk-api/couchbase-net-client/api/Couchbase.DataStructures.html[`Couchbase.DataStructures` API reference].
 
 // end::structures[]
