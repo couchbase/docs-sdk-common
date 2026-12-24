@@ -40,7 +40,19 @@ _couchbases._tcp.example.com.  3600  IN  SRV  0  0  11207  node3.example.com.
 
 == Using DNS SRV records
 
-As an alternative to specifying multiple hosts in your program, you can get the actual bootstrap node list from a DNS SRV record.
+Instead of listing several nodes in the connection string, you can give the SDK one hostname, and keep the list of nodes in DNS SRV records.
+When the SDK connects, it looks up the records and uses the nodes in them to bootstrap.
+
+For a self-managed cluster, this makes connections more reliable and easier to maintain:
+
+* The SDK can connect when some nodes are unavailable.
+It needs to reach one of the nodes in the records, and gets the rest of the cluster from that node.
+* The list of nodes is in one place.
+When you add, remove, or replace nodes, update the DNS records.
+The connection string stays the same in every application.
+
+Include more than one node in the records, and update them whenever the cluster's Data Service nodes change.
+
 For Capella, where you only have one endpoint provided, it's good practice to always enable DNS-SRV on the client.
 
 
