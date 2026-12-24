@@ -32,9 +32,9 @@ The optional `durabilityLevel` parameter, which all mutating operations accept, 
 If `durabilityLevel()` is used with no argument, the application will report success back as soon as the primary node has acknowledged the mutation in its memory.
 The three replication level options are:
 
-* `Majority` -- The server will ensure that the change is available in memory on the majority of configured replicas.
+* `Majority` -- The server will ensure that the change is available in memory on a majority of the nodes that hold a copy of the document: the active node and its replicas.
 * `MajorityAndPersistToActive` -- Majority level, plus persisted to disk on the active node.
-* `PersistToMajority` -- Majority level, plus persisted to disk on the majority of configured replicas.
+* `PersistToMajority` -- Majority level, plus persisted to disk on a majority of those nodes.
 
 The options are in order of increasing levels of safety.
 For a given node, waiting for writes to storage is considerably slower than waiting for it to be available in-memory.
@@ -77,6 +77,52 @@ Consider carefully the case where the client has sent the operation to the serve
 
 In cases where the operation is idempotent (such as an upsert operation), then simply retrying is a perfectly acceptable strategy, where the cost of doing so is justified by the importance of the operation.
 Where the operation is an array append, or somesuch, then xref:{version-server}@server:learn:data/transactions.adoc[distributed, multi-document ACID transactions] should be considered.
+
+[#node-failure-and-rebalance]
+==== Node Failure and Rebalance
+
+When a Data Service node fails, the error that a durable write returns tells you whether the write could have been applied:
+
+[cols="2,3,3"]
+|===
+| Error | When You Get It | What to Do
+
+| `DurabilityAmbiguous`
+| Too few copies acknowledged the write in time, or a node was failed over while the write was in progress.
+For example, the bucket has 1 replica, and the node that holds the replica is down.
+| The write may have been applied.
+See <<ambiguity>>.
+
+| `RequestCanceled`, or a network error
+| The connection to the node closed while the write was in progress.
+| The write may have been applied.
+See <<ambiguity>>.
+
+| `UnambiguousTimeout`
+| The node that holds the active copy is down and has not been failed over, and the SDK did not send the write.
+| The write was not applied.
+With 2 replicas, retry it after the failover.
+With 1 replica, retry it after the failover and a rebalance.
+
+| `AmbiguousTimeout`, or any other timeout
+| The node that holds the active copy is down or not responding, and the operation timed out.
+| The write may have been applied.
+See <<ambiguity>>.
+
+| `DurabilityImpossible`
+| The node has been failed over, and too few copies remain for a majority.
+| The Server rejected the write without applying it.
+Durable writes succeed again after a rebalance restores the replicas.
+|===
+
+With 2 replicas, durable writes continue after 1 node is failed over, because 2 copies remain.
+For each stage of a node failure, see xref:{version-server}@server:learn:data/durability.adoc#node-failure-timeline[Durable Writes When a Data Service Node Fails] in the Server docs.
+
+During a rebalance, a durable write can also fail for a fraction of a second while its active vBucket moves to another node.
+Couchbase Server 8.0.6 and later, and 7.6.13 and later 7.6 releases, return a temporary failure, which the SDK retries.
+Earlier releases return `DurabilityImpossible`, and your application can retry the write after a short wait.
+A durable write in progress when the vBucket moves can also return `DurabilityAmbiguous`.
+See <<ambiguity>>.
 
 // end::syncrep3[]
 
@@ -134,17 +180,3 @@ Read more on the concepts and commitment level, and take a look at the implement
 * xref:server:learn:data/transactions.adoc[An introductory guide to how Couchbase ACID Transactions work].
 * xref:howtos:distributed-acid-transactions-from-the-sdk.adoc[A HOWTO guide].
 // end::txns[]
-
-
-////
-
-// tag::failover[]
-
-== Failure Considerations
-
--------- eventually to be a discussion of what happens when a node goes down ---------
-
-// end::failover[]
-
-////
-
