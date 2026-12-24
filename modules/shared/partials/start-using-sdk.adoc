@@ -459,6 +459,13 @@ There is no relationship between collections in different scopes.
 Each collection belongs to just one scope. 
 A collection’s name is unique within the scope.
 
+// tag::collection-limits[]
+A cluster supports up to 10,000 collections and 10,000 scopes when all its nodes run Couchbase Server 8.5 or later.
+On earlier versions, or until every node is upgraded, it supports up to 1,000 of each.
+For more information, see xref:server:learn:data/scopes-and-collections.adoc[] in the Server docs.
+// end::collection-limits[]
+
+
 
 More details can be found on the xref:concept-docs.data-model.adoc[Data Model page].
 The xref:student-record-developer-tutorial.adoc[Student Records Tutorial] gives an introduction to data modeling in a document database alongside using the {name-sdk}.
