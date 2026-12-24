@@ -1,13 +1,13 @@
-= Troubleshooting Cloud Connections
+= Troubleshooting Connections
 :page-toclevels: 2
-:description: Diagnose DNS-SRV problems. Troubleshoot other network connection trouble with SDK doctor.
+:description: Troubleshoot connections to Capella and self-managed clusters. Collect debug logs, and diagnose network problems with SDK doctor.
 
 [abstract]
 {description}
 
-Connecting to Cloud -- in particular when developing applications outside the network where the Cluster is hosted -- can expose unexpected network problems. 
-We'll show you how to troubleshoot _Host not Found_ problems, closed ports, private endpoints, and Virtual Private Cloud (VPC) peering.
-SDK doctor is a powerful but simple tool to help diagnose other connection problems.
+Connecting to a cluster -- in particular when developing applications outside the network where the cluster is hosted -- can expose unexpected network problems. 
+For Couchbase Capella, we'll show you how to troubleshoot _Host not Found_ problems, closed ports, private endpoints, and Virtual Private Cloud (VPC) peering.
+For any cluster, self-managed or Capella, you can <<collecting-debug-logs,collect debug logs>>, and use <<validating-connectivity-with-sdk-doctor,SDK doctor>> to help diagnose other connection problems.
 
 == Troubleshooting Problems
 
@@ -189,12 +189,36 @@ If your connection string already has parameters, add the network with `&` in pl
 For more about connection strings and alternate addresses, see xref:howtos:managing-connections.adoc[Managing Connections].
 
 
+[#collecting-debug-logs]
+=== Collecting Debug Logs
+
+The SDK logs can show which node addresses are in use and why a connection fails.
+To get more detail, set the log level to debug or trace, and then reproduce the problem.
+For how to set the level in your SDK, see xref:howtos:collecting-information-and-logging.adoc[Logging].
+
+
+[#validating-connectivity-with-sdk-doctor]
 === Validating Connectivity with SDK doctor
 
 If you appear to be having connectivity issues, it'd be good to diagnostically check for lower level details with https://github.com/couchbaselabs/sdk-doctor[SDK doctor].  
 From the environment where it looks like your program cannot connect, run one of the of the https://github.com/couchbaselabs/sdk-doctor/releases[pre-built binaries] for your platform. 
+The pre-built binaries are for x86-64 on Linux, macOS, and Windows.
+
+SDK doctor works with self-managed clusters and with Capella.
+Use your application's connection string, and add a bucket name after the hosts, before any `?` parameters.
+SDK doctor chooses the network itself, and its output names the network that it tested.
+For example, for a self-managed cluster:
+
+[source,console]
+----
+$ ./sdk-doctor-linux diagnose -u username -p password --tls-ca ca.pem couchbases://node1.example.com/travel-sample
+----
+
+The `--tls-ca` option gives the cluster's CA certificate, so that SDK doctor verifies the server.
+With `couchbase://`, the password is sent unencrypted, so use `couchbase://` on a trusted network.
+
 Usually the summary at the end is pretty easy to interpret.
-Output that shows correct connectivity may look like this:
+For a Capella cluster, output that shows correct connectivity may look like this:
 
 [source,console]
 ----
