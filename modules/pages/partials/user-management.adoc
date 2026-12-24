@@ -9,80 +9,102 @@ The SDK lets you programmatically create _users_, assign them _roles_ and associ
 This is an overview of the user management API's capabilities.
 // For a practical look at using it, see xref:howtos:sdk-user-management-example.adoc[Sample Code].
 
+// tag::user-manager[]
 == Creating a User
 
-The syntax required for creating a user varies according to language, and is covered for each SDK in the management documentation.
-The basic form is as follows:
+The names of the methods and fields on this page follow the style of each language: for example, `dropUser` is `drop_user` in Python, and `DropUserAsync` in .NET.
+The objects show the information available, and its layout also varies by language.
+The API reference for your SDK has the exact signatures.
+
+The basic form of the method used to create a user is as follows:
 
 ----
-boolean upsertUser (String userid, UserSettings settings)
+void upsertUser (User user)
 ----
 
 The method *upsertUser* creates a user and adds the user to the Couchbase Cluster.
 The user will subsequently be visible in the *Security* panel of the Couchbase Web Console.
 Note that successful user-addition results in a user _locally_ defined, with _username_ and _password_ stored on Couchbase Server: _external_ users (whose credentials reside on a network-available server, possibly accessed by means of LDAP) should not be created by this SDK method.
-If the local user created by *upsertUser* already exists, the previous definition is overwritten.
 
-The method takes two arguments.
-The first, a _String_ is the user ID of the user to be created: for example, `johnsmith0325`, or `user734`.
-This must be specified.
-
-The second is a _UserSettings_ object.
-This takes the following form:
+The method takes a _User_ object, which has the following form:
 
 ----
-UserSettings {
+User {
+    String username;
+    String displayName;
+    Set<String> groups;
+    Set<Role> roles;
     String password;
-    String name;
-    Role[] roles;
 }
 ----
 
-The object contains three data-members.
-The first is a _String_ that specifies the user's password: this must be provided.
-The second is a _String_ that specifies the user's name (for example, `John Smith`): this is optional, and so may be omitted.
-The third is an array of _Role_ objects: this must be specified.
-Each _Role_ object takes the following form:
+* The `username` is the ID of the user: for example, `johnsmith0325`, or `user734`.
+This must be specified.
+* The `displayName` is the full name of the user: for example, `John Smith`.
+This is optional.
+* The `groups` are the names of the user groups that the user belongs to.
+The user has all of the roles assigned to each group, and each group must already exist.
+This is optional.
+* The `roles` are the roles assigned to the user directly, in addition to any roles from groups.
+* The `password` must be specified for a new user, and is optional when you update a user.
+
+Each _Role_ object has the following form:
 
 ----
 Role {
-    String role;
-    String bucket_name;
+    String name;
+    String bucket;
+    String scope;
+    String collection;
 }
 ----
 
-The object's two data-members are both _Strings_, and must both be specified.
-The _String_ specified as the role must correspond to a role supported by Couchbase Server.
-The _String_ specified as the bucket_name must either correspond to a bucket currently defined on Couchbase Server; or be the asterisk character (_*_), meaning _all buckets_.
+The `name` must correspond to a role supported by Couchbase Server.
+The other fields are optional, and set what the role applies to:
 
-The method returns a _boolean_, which is `true` if the operation is successful, otherwise `false`.
-// end::creating_a_user[]
+* For a role that applies to the whole cluster, leave out the `bucket`.
+* For a role on a bucket, set the `bucket` to the name of an existing bucket, or to the asterisk character (`{asterisk}`), meaning _all buckets_.
+* To limit the role to a scope, name the bucket and the `scope`.
+To limit it to a collection, name the `collection` as well.
+
+If the user already exists, *upsertUser* replaces the display name, groups, and roles with those in the _User_ object.
+Include every value that you want to keep.
+
+The method returns no value.
+If the operation fails, the SDK reports an error.
 
 [#listing_users]
-// tag::listing_users[]
 == Listing Users
 
 The basic form of the method used to return currently defined users is as follows:
 
 ----
-List<User> getUsers()
+List<UserAndMetadata> getAllUsers()
 ----
 
-The method returns a list of _User_ objects, each of which takes the following form:
+In Java and Kotlin, the method returns the users in both the `local` and `external` domains.
+In the other SDKs, it returns the users in one domain, which is `local` by default.
+To list external users, set the domain in the options.
+
+The method returns a list of _UserAndMetadata_ objects, each of which has the following form:
 
 ----
-User {
-    String name;
-    String id;
-    String domain;
-    Role[] roles;
+UserAndMetadata {
+    User user;
+    AuthDomain domain;
+    List<Role> effectiveRoles;
+    Set<String> externalGroups;
+    Instant passwordChanged;
 }
 ----
 
-The name is the full name of the user.
-The id is the user's ID.
-The domain is either `local` or `external`.
-Each Role object in the Role-array has the form already described above, in _Creating a User_.
+* The `user` holds the username, display name, groups, and roles, in the form described in _Creating a User_.
+The password is not returned.
+* The `domain` is either `local` or `external`.
+* The `effectiveRoles` are all of the user's roles: those assigned directly, and those from groups.
+The SDK also records where each role comes from.
+* The `externalGroups` are the groups that an external directory, such as LDAP, assigns to the user.
+* The `passwordChanged` value is the time that the password was last set, if known.
 
 
 == Getting a User
@@ -90,24 +112,15 @@ Each Role object in the Role-array has the form already described above, in _Cre
 The basic form of the method used to return an already defined user is as follows:
 
 ----
-User getUser (String userid)
+UserAndMetadata getUser (AuthDomain domain, String username)
 ----
 
-The method returns a _User_ object, which takes the following form:
+The `domain` is either `local` or `external`.
+In Java, it is the first argument.
+In the other SDKs, it is an option, and is `local` by default.
 
-----
-User {
-    String name;
-    String id;
-    String domain;
-    Role[] roles;
-}
-----
-
-The name is the full name of the user.
-The id is the user's ID.
-The domain is either `local` or `external`.
-Each Role object in the Role-array has the form described above, in _Creating a User_.
+The method returns a _UserAndMetadata_ object, in the form described in _Listing Users_.
+If the user does not exist, the SDK reports a user-not-found error.
 
 
 == Removing a User
@@ -115,14 +128,21 @@ Each Role object in the Role-array has the form described above, in _Creating a 
 The basic form of the method used to remove users is as follows:
 
 ----
-boolean removeUser (String userid)
+void dropUser (String username)
 ----
 
-The method's sole argument is the id of the user to be removed from the system, specified as a _String_.
-The method returns a _boolean_, whose value is `true` if the operation is successful, otherwise `false`.
+The method takes the username of the user to be removed from the system.
+It returns no value.
+If the user does not exist, the SDK reports a user-not-found error.
 
 
+== Managing Groups
 
-// == Further Information
+A user group is a named set of roles.
+Use the following methods to manage groups:
 
-// For SDK implementation of the API, see xref:howtos:sdk-user-management-example.adoc[Sample Code].
+* `getGroup` returns the group with the given name.
+* `getAllGroups` returns all of the groups.
+* `upsertGroup` creates a group, or replaces the group if it already exists.
+* `dropGroup` removes the group with the given name.
+// end::user-manager[]
