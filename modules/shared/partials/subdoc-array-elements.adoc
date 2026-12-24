@@ -1,0 +1,53 @@
+To work with a single element of an array, end the path with the element's position in square brackets.
+Positions start at 0, and `[-1]` is the last element.
+
+[cols="2,3,3"]
+|===
+| Operation | Path ending in a position | Path ending in `[-1]`
+
+| Get, exists
+| Yes
+| Yes
+
+| Count
+| If the element is an array or object
+| If the element is an array or object
+
+| Replace
+| Yes
+| Yes
+
+| Remove
+| Yes.
+Later elements move down 1 position
+| Yes
+
+| Array insert
+| Yes, from 0 to the length of the array
+| No
+
+| Array append, array prepend
+| If the element is an array
+| If the element is an array
+
+| Array add unique
+| If the element is an array
+| Use the position from 0
+
+| Increment, decrement
+| If the element is an integer
+| If the element is an integer
+
+| Upsert, insert
+| No.
+Use replace to change an element, or an array operation to add an element
+| No
+|===
+
+If the array has no element at that position, the operation fails with a path not found error, and exists reports that the path does not exist.
+The exception is an array insert at the length of the array, which adds the value at the end.
+An upsert or insert with a path that ends in a position fails with a path invalid error.
+
+A position can also come earlier in the path, for any operation.
+For example, `orders[0].status` is a field of the first element.
+To remove something inside an element, use the element's position from 0, not `[-1]`.
