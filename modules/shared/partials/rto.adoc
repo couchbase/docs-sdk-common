@@ -49,7 +49,12 @@ For a simple overview, consider the following output for an individual request -
 It is possible to identify how long the operation took to encode, how much time it spent on the server, to which node it got sent to and much more.
 Only requests over a configurable threshold are logged and reported, so it is possible to fine tune these settings depending on the performance characteristics of each environment.
 
-Configuration options are avialable to not only tune the thresholds, but also the logging interval and sample size.
+The default thresholds are high, so that the log has only operations that are unusually slow: 500 milliseconds for key-value operations, and 1 second for services such as Query and Search.
+Key-value operations usually take much less time than that, so an application can slow down without a report.
+To find slowdowns like this, set the threshold a little above the latency that you expect for the service.
+If the report fills with operations that you expect to be slow, such as long-running queries, raise the threshold for that service.
+
+Configuration options are available to not only tune the thresholds, but also the logging interval and sample size.
 
 
 == Metrics
