@@ -1,0 +1,122 @@
+// How to create the Search index that the examples on a Search page query.
+// Set these attributes on the page, before the include:
+// search-index: required. The index name.
+// search-index-description: index only the description field of inventory.hotel. When unset, index and store every field of hotel, landmark, and airport.
+// search-index-scoped: create a scoped index. When unset, create a global index.
+// search-index-scope-only: set for an SDK whose search method is on the scope, to leave out the cluster-level text.
+
+To create the `{search-index}` index:
+
+. Load the `travel-sample` xref:{version-server}@server:manage:manage-settings/install-sample-buckets.adoc[sample bucket].
+. Run the following command against a node that runs the Search Service.
+Use the credentials of a user with the xref:{version-server}@server:learn:security/roles.adoc#search-admin[Search Admin] role for the bucket.
++
+[source,console,subs="+attributes"]
+----
+curl -u Administrator:password -X PUT \
+ifndef::search-index-scoped[]
+  http://localhost:8094/api/index/{search-index} \
+endif::[]
+ifdef::search-index-scoped[]
+  http://localhost:8094/api/bucket/travel-sample/scope/inventory/index/{search-index} \
+endif::[]
+  -H 'Content-Type: application/json' \
+  -d '{
+  "type": "fulltext-index",
+  "sourceType": "gocbcore",
+  "sourceName": "travel-sample",
+  "planParams": {
+    "indexPartitions": 1
+  },
+  "params": {
+    "doc_config": {
+      "docid_prefix_delim": "",
+      "docid_regexp": "",
+      "mode": "scope.collection.type_field",
+      "type_field": "type"
+    },
+    "mapping": {
+      "default_analyzer": "standard",
+      "default_datetime_parser": "dateTimeOptional",
+      "default_field": "_all",
+      "default_mapping": {
+        "dynamic": true,
+        "enabled": false
+      },
+      "default_type": "_default",
+ifdef::search-index-description[]
+      "docvalues_dynamic": false,
+      "index_dynamic": true,
+      "store_dynamic": false,
+      "type_field": "_type",
+      "types": {
+        "inventory.hotel": {
+          "dynamic": false,
+          "enabled": true,
+          "properties": {
+            "description": {
+              "dynamic": false,
+              "enabled": true,
+              "fields": [
+                {
+                  "docvalues": true,
+                  "include_in_all": true,
+                  "include_term_vectors": true,
+                  "index": true,
+                  "name": "description",
+                  "store": true,
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        }
+      }
+endif::[]
+ifndef::search-index-description[]
+      "docvalues_dynamic": true,
+      "index_dynamic": true,
+      "store_dynamic": true,
+      "type_field": "_type",
+      "types": {
+        "inventory.hotel": {
+          "dynamic": true,
+          "enabled": true
+        },
+        "inventory.landmark": {
+          "dynamic": true,
+          "enabled": true
+        },
+        "inventory.airport": {
+          "dynamic": true,
+          "enabled": true
+        }
+      }
+endif::[]
+    },
+    "store": {
+      "indexType": "scorch"
+    }
+  }
+}'
+----
+
+ifndef::search-index-scoped[]
+This command creates a global index, which you search from the cluster.
+To run an example that searches from a scope, create a scoped index too: run the same command with the path `/api/bucket/travel-sample/scope/inventory/index/{search-index}`.
+Scoped indexes need Couchbase Server 7.6 or later.
+
+In Couchbase Server 7.6 and later, the Web Console creates scoped indexes.
+endif::[]
+ifdef::search-index-scoped[]
+This command creates a scoped index, which needs Couchbase Server 7.6 or later.
+The Web Console creates scoped indexes in these versions too.
+endif::[]
+ifndef::search-index-scope-only[]
+Search a scoped index from its scope, or from the cluster by its full name, `travel-sample.inventory.{search-index}`.
+endif::[]
+ifdef::search-index-scope-only[]
+Search the index from the `inventory` scope.
+endif::[]
+
+For more information, see xref:{version-server}@server:search:create-search-index-rest-api.adoc[].
