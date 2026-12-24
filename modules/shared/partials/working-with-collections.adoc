@@ -12,6 +12,10 @@ NOTE: When working with versions earlier than 7.0, the `defaultcollection` is us
 
 Read more about xref:concept-docs:collections.adoc[Collections and Scopes].
 
+ifdef::sdk-api-link[]
+For the methods that open, create, list, and drop scopes and collections, see the {sdk-api-link}[API reference].
+endif::[]
+
 == Sample Application
 
 The xref:hello-world:sample-application.adoc[Travel Sample Application] has been updated with a motivating example for Collections - a multi-tenanted travel application.
