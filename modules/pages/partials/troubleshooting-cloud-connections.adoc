@@ -6,7 +6,7 @@
 {description}
 
 Connecting to Cloud -- in particular when developing applications outside the network where the Cluster is hosted -- can expose unexpected network problems. 
-We'll show you how to troubleshoot _Host not Found_ problems. 
+We'll show you how to troubleshoot _Host not Found_ problems, closed ports, private endpoints, and Virtual Private Cloud (VPC) peering.
 SDK doctor is a powerful but simple tool to help diagnose other connection problems.
 
 == Troubleshooting Problems
@@ -101,6 +101,92 @@ _couchbases._tcp.cb.490e597e-73fd-4b87-a08a-1da9c826970e.dp.cloud.couchbase.com 
 ----
 
 As a workaround, you can switch to a DNS provider which can support modern DNS SRV records.
+
+
+[#check-ports]
+=== Checking That Ports Are Open
+
+Your application makes outbound TCP connections to the cluster.
+Check that your firewall rules and security groups allow them on these ports:
+
+[cols="2,3"]
+|===
+| Connection | Ports to open
+
+| Public address or VPC peering
+| `11207` for the Data Service, and `18091-18096` for cluster management and the other services
+
+| Private endpoint on AWS or Azure
+| `11207-11308` and `18091-18203`
+|===
+
+On AWS and Azure, the nodes share the hostname of the private endpoint, so each node can have its own ports in these ranges.
+If the cluster also uses AWS PrivateLink for Cross Data Center Replication (XDCR), open the extra ports in https://docs.couchbase.com/cloud/security/add-aws-private-link.html#add-inbound-rule[Add an Inbound Rule] too.
+For Google Cloud Platform (GCP), see https://docs.couchbase.com/cloud/security/add-gcp-private-link.html[the GCP private endpoint setup].
+
+To test a port, run a command on the machine that runs your application.
+Use the hostname of a node from the `nslookup` output, or the hostname of your private endpoint.
+
+On Linux or macOS:
+
+[source,console]
+----
+$ nc -vz <hostname> 11207
+----
+
+On Windows, in PowerShell:
+
+[source,console]
+----
+Test-NetConnection <hostname> -Port 11207
+----
+
+Then test port `18091` in the same way.
+For a private endpoint, also test the ports that the SDK logs show for each node.
+
+If a test fails, check your firewall rules and security groups.
+For a public address, also check that your IP address is an Allowed IP in the Capella UI.
+
+
+[#private-endpoints-and-vpc-peering]
+=== Troubleshooting Private Endpoints and VPC Peering
+
+First, check the setup:
+
+* For a private endpoint, check its status on the *Private Endpoints* page in the Capella UI.
+On AWS and Azure, the status is *Linked* when the connection is complete.
+See https://docs.couchbase.com/cloud/security/private-endpoints.html[Add Private Endpoints].
+* For VPC peering, check that the hostname of each node resolves to a private IP address.
+See https://docs.couchbase.com/cloud/clouds/vpc-peering/verify-troubleshoot.html[Verify VPC Peering Connectivity].
+
+A cluster with private endpoints has 2 sets of node addresses.
+The `external` network has the private endpoint addresses.
+The `default` network has the addresses for VPC peering and public connections.
+
+If the ports are open, and the first connection works but connections to the nodes time out, check the node addresses in the SDK logs.
+The hostname of a private endpoint starts with `private-endpoint.` on AWS and Azure, and `pe.` on GCP.
+If the addresses do not match the way your application connects, set the network in your connection string:
+
+[cols="3,2"]
+|===
+| Your application connects through | Add to the connection string
+
+| A private endpoint
+| `?network=external`
+
+| VPC peering or the public address, on a cluster that also has private endpoints
+| `?network=default`
+|===
+
+For example:
+
+[source,console]
+----
+couchbases://private-endpoint.<id>.cloud.couchbase.com?network=external
+----
+
+If your connection string already has parameters, add the network with `&` in place of `?`.
+For more about connection strings and alternate addresses, see xref:howtos:managing-connections.adoc[Managing Connections].
 
 
 === Validating Connectivity with SDK doctor
