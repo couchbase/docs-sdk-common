@@ -1,4 +1,4 @@
-= Search
+= Full-Text Search
 :nav-title: Search Overview
 :page-aliases: ROOT:full-text-search-overview.adoc
 

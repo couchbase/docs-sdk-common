@@ -206,7 +206,7 @@ Documents can be locked using the _get-and-lock_ operation and unlocked either e
 the document with a valid CAS. While a document is locked, it may be retrieved but not modified without using the correct CAS value.
 When a locked document is retrieved, the server will return an invalid CAS value, preventing mutations of that document.
 
-This handy table shows various behaviors while an item is locked:
+This handy table shows what the server returns for various operations while an item is locked:
 
 .Behavior of various operations on a locked item
 |===
@@ -226,7 +226,7 @@ This handy table shows various behaviors while an item is locked:
 It can now be locked again and/or accessed as usual.
 
 | Mutate with bad/missing CAS value
-| CasMismatch error.
+| Locked error.
 
 | Mutate with correct CAS value
 | Mutation is performed and item is unlocked.
@@ -237,7 +237,8 @@ A document can be locked for a maximum of 30 seconds, after which the server wil
 This is to prevent misbehaving applications from blocking access to documents inadvertently.
 You can modify the time the lock is held for (though it can be no longer than 30 seconds).
 
-CAUTION: Setting a lock greater than 30 seconds will cause Couchbase Server to set the lock duration at the Server's  _default_ value, which is 15 seconds.
+CAUTION: Set the lock time in whole seconds, from 1 to 30.
+If you set a lock time of 0, or greater than 30 seconds, Couchbase Server uses its _default_ lock time, which is 15 seconds.
 
 Be sure to keep note of the _cas_ value when locking a document.
 You will need it when unlocking or mutating the document.

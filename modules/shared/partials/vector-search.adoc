@@ -1,0 +1,19 @@
+With vector search in Couchbase, you can enable fast and highly accurate semantic search, ground LLM responses in relevant data to reduce hallucinations, and enhance or enable use cases like personalized searches in e-commerce and media & entertainment, product recommendations, fraud detection, and reverse image search.
+
+You can search vectors from the SDK in two ways.
+Each uses a different service and index type, and has its own minimum version of Couchbase Server:
+
+* *Vector queries with the Query Service and Global Secondary Indexes (GSI)* need Couchbase Server 8.0 or later.
+They use a xref:{version-server}@server:vector-index:hyperscale-vector-index.adoc[Hyperscale Vector index], created with `CREATE VECTOR INDEX`, or a xref:{version-server}@server:vector-index:composite-vector-index.adoc[Composite Vector index], created with `CREATE INDEX`.
+Choose this for fast and scalable vector queries.
+Start with a Hyperscale Vector index for most applications.
+Use a Composite Vector index when scalar values in the query filter out much of the dataset.
+
+* *Vector search with the Search Service* needs Couchbase Server 7.6 or later.
+It uses a xref:{version-server}@server:vector-search:vector-search.adoc[Search Vector index].
+Choose this to combine vectors with full-text, geospatial, and range searches.
+
+In Capella, the same minimum versions apply to the Server version your cluster runs.
+
+To compare the index types, see xref:{version-server}@server:vector-index:use-vector-indexes.adoc[Choose the Right Vector Index].
+For code samples, see xref:howtos:vector-searching-with-sdk.adoc[Vector Search with the {name-sdk}].
