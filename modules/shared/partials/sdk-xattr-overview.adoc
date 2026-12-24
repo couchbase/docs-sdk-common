@@ -8,7 +8,8 @@ Couchbase Server permits the addition of _extended attributes_ (XATTRs).
 
 These allow developers to define application-specific metadata that will only be visible to those applications that request it or attempt to modify it.
 This might be, for example, meta-data specific to a programming framework that should be hidden by default from other frameworks, or possibly from other versions of the same framework.
-They are not intended for use in general applications, only libraries and frameworks, and data stored there cannot be accessed easily by some Couchbase services, such as Search.
+Applications can store their own metadata in XATTRs too.
+In Couchbase Server 7.6.2 and later, the Search Service can index XATTRs through an xref:{version-server}@server:search:about-mappings.adoc#xattrs[XATTRs mapping].
 // end::intro_extended_attributes[]
 
 [#using_extended_attributes]
@@ -44,5 +45,9 @@ For expiry using Virtual XATTR, use the following:
 
 Extended Attributes (also known as XATTRs), built upon the Sub-Document API, allow developers to define application-specific metadata that will only be visible to those applications that request it or attempt to modify it.
 This might be, for example, meta-data specific to a programming framework that should be hidden by default from other frameworks or libraries, or possibly from other versions of the same framework.
-They are not intended for use in general applications, and data stored there cannot be accessed easily by some Couchbase services, such as Search.
+
+Applications can store their own metadata in XATTRs too.
+In Couchbase Server 7.6.2 and later, the Search Service can index XATTRs through an xref:{version-server}@server:search:about-mappings.adoc#xattrs[XATTRs mapping].
+Start the name of an XATTR with a letter, and do not use `txn`, which Couchbase transactions use.
+For the naming rules and size limits, see xref:{version-server}@server:learn:data/extended-attributes-fundamentals.adoc[Extended Attributes].
 // end::extended_attributes[]
