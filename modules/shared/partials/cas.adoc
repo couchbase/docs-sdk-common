@@ -237,7 +237,8 @@ A document can be locked for a maximum of 30 seconds, after which the server wil
 This is to prevent misbehaving applications from blocking access to documents inadvertently.
 You can modify the time the lock is held for (though it can be no longer than 30 seconds).
 
-CAUTION: Setting a lock greater than 30 seconds will cause Couchbase Server to set the lock duration at the Server's  _default_ value, which is 15 seconds.
+CAUTION: Set the lock time in whole seconds, from 1 to 30.
+If you set a lock time of 0, or greater than 30 seconds, Couchbase Server uses its _default_ lock time, which is 15 seconds.
 
 Be sure to keep note of the _cas_ value when locking a document.
 You will need it when unlocking or mutating the document.
