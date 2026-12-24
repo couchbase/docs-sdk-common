@@ -181,6 +181,9 @@ These become an implementation detail, and you should not use these statements i
 
 The standard key-value operations are supported by the SDK: `Insert`, `Get`, `Replace`, `Remove`.
 
+To change part of a document in a transaction, get the document, change its content, and then xref:howtos:distributed-acid-transactions-from-the-sdk.adoc#replace[replace] it with the full new content.
+Use xref:howtos:subdocument-operations.adoc[Sub-Document operations] outside transactions.
+
 // Server version for binary documents. An SDK that needs a different one sets it in its acid-transactions-attributes.adoc.
 ifndef::binary-transactions-version[:binary-transactions-version: 7.6.2]
 
