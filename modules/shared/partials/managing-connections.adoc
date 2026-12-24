@@ -6,7 +6,7 @@
 
 // tag::cng[]
 Cloud Native Gateway (CNG), Couchbase's next generation connection protocol, can be xref:cloud-native-gateway:intro:about-cng.adoc[installed alongside self-managed Server].
-It is also compatible with all supported versions of xref:operator:ROOT:concept-cloud-native-gateway.adoc[Couchbase Autonomous Operator] (running on Kubernetes or OpenShift).
+It is also compatible with all supported versions of xref:operator:ROOT:concept-cloud-native-gateway.adoc[Couchbase Kubernetes Operator] (running on Kubernetes or OpenShift).
 The protocol implements a gRPC-style interface between the SDK and Couchbase Server.
 
 It can be enabled by changing the connection string to `couchbase2://` but there are a few differences to be aware of, described <<#limitations,below>>.
