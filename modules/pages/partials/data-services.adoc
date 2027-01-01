@@ -1,6 +1,6 @@
 = Service Selection
 :page-topic-type: landing-page
-:page-aliases: choosing-the-right-service.adoc,http-services.adoc
+:page-aliases: choosing-the-right-service.adoc,http-services.adoc,querying-your-data.adoc
 // ,data-services.adoc
 
 [abstract]
@@ -20,7 +20,7 @@ You can follow the links below for more information on the services with the Cou
 * xref:concept-docs:n1ql-query.adoc[Query Service]
 * xref:concept-docs:full-text-search-overview.adoc[Full Text Search]
 * xref:concept-docs:understanding-views.adoc[MapReduce Views]
-* xref:7.1@server:connectors:intro.adoc[Connectors]
+* xref:{version-server}@server:connectors:intro.adoc[Connectors]
 
 
 == Use Cases
@@ -35,7 +35,7 @@ If you know the path to the piece of information that you need within a JSON doc
 
 === Long Running Queries & Big Data
 
-xref:7.1@server:learn:services-and-indexes/services/analytics-service.adoc[Couchbase Analytics Service (CBAS)] performs well on huge datasets, with complex aggregations, and uses {sqlpp} for Analytics, which gives a similar query experience to {sqlpp} for Query.
+xref:{version-server}@server:learn:services-and-indexes/services/analytics-service.adoc[Couchbase Analytics Service (CBAS)] performs well on huge datasets, with complex aggregations, and uses {sqlpp} for Analytics, which gives a similar query experience to {sqlpp} for Query.
 CBAS supports workloads involving only SELECT (not INSERT or UPDATE), and uses local secondary indexes.
 Scalable performance comes from multi-node partitioned-parallel join, sort, aggregate, and grouped aggregate operators, and multiple storage devices (vbuckets over several nodes).
 
@@ -78,10 +78,10 @@ Use the Full Text Search (FTS) service when you want to take advantage of natura
 For phrase matching, over free-form text, or matching over word stems, FTS is a powerful solution.
 
 There are more concepts to learn, as FTS offers a very flexible service.
-In particular, care should be taken over building indexes, to stop them becoming unnecessarily large -- see our xref:7.1@server:fts:full-text-intro.adoc[FTS documentation].
+In particular, care should be taken over building indexes, to stop them becoming unnecessarily large -- see our xref:{version-server}@server:search:search.adoc[FTS documentation].
 Once again, the SDK abstracts away much of the complexity from deeply nested queries, and the interface is similar to our Query Service.
 
-From Couchbase Server 6.5, xref:7.1@server:n1ql:n1ql-language-reference/searchfun.adoc[Search Functions] allow the use of FTS _within_ {sqlpp} queries.
+From Couchbase Server 6.5, xref:{version-server}@server:n1ql:n1ql-language-reference/searchfun.adoc[Search Functions] allow the use of FTS _within_ {sqlpp} queries.
 
 
 === Querying
@@ -96,7 +96,7 @@ It’s a powerful and flexible way of querying, retrieving, and updating data, u
 === Lowest Latency
 Streaming in a distributed system is complex, and thus we do not make our internal streams and changes feed directly available.
 // Or do we? https://github.com/couchbase/java-dcp-client et al.
-However, it is exposed through use of our xref:2.4@spark-connector::index.adoc[Spark] or xref:3.4@kafka-connector::index.adoc[Kafka] connectors, which give you a high level API to our low level primitives.
+However, it is exposed through use of our xref:spark-connector::index.adoc[Spark] or xref:kafka-connector::index.adoc[Kafka] connectors, which give you a high level API to our low level primitives.
 
 
 ////

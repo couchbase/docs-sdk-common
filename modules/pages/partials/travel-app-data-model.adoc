@@ -5,7 +5,7 @@
 [abstract]
 {description}
 
-The xref:hello-world:sample-application.adoc[tutorial introduction to using the SDK] uses the _Travel Sample_ data bucket.
+The {name-sdk} documentation uses the _Travel Sample_ data bucket in its examples.
 
 == The Travel Application Data Model
 
@@ -206,7 +206,7 @@ Refer to the xref:concept-docs:n1ql-query.adoc[Querying with {sqlpp}] section fo
 The new version of the Travel Sample application utilises xref:concept-docs:collections.adoc[Collections], introduced in the 7.0 release of Couchbase Server.
 The application showcases the use of collections and scopes to represent a multi-tenant approach to organizing user and flight data.
 
-To try this out you need Couchbase Server 7.0 or later and the xref:7.1@server:manage:manage-settings/install-sample-buckets.adoc#configuring-sample-buckets[travel-sample] bucket configuration.
+To try this out you need Couchbase Server 7.0 or later and the xref:{version-server}@server:manage:manage-settings/install-sample-buckets.adoc#configuring-sample-buckets[travel-sample] bucket configuration.
 
 image:travel-sample-collections-7.0.png[Collections-aware Travel Sample data model diagram]
 
@@ -260,7 +260,7 @@ Each booking is represented by a https://datatracker.ietf.org/doc/html/rfc4122[U
 
 Most examples utilise the _Travel Sample_ dataset.
 
-* Learn xref:7.1@server:manage:manage-settings/install-sample-buckets.adoc[how to install the sample data buckets].
-* Manage the sample bucket installations with the xref:7.1@server:rest-api:rest-sample-buckets.adoc[REST API].
-// * The xref:7.1@server:fts:fts-demonstration-indexes.adoc[demonstration indexes] use the _Travel Sample_ dataset to demonstrate the running of Full-Text Searches.
+* Learn xref:{version-server}@server:manage:manage-settings/install-sample-buckets.adoc[how to install the sample data buckets].
+* Manage the sample bucket installations with the xref:{version-server}@server:rest-api:rest-sample-buckets.adoc[REST API].
+// * The xref:{version-server}@server:fts:fts-demonstration-indexes.adoc[demonstration indexes] use the _Travel Sample_ dataset to demonstrate the running of Full-Text Searches.
 // end::model[]
