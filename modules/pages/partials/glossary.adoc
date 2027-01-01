@@ -10,14 +10,16 @@ Below you will find short definitions of many Couchbase-related terms, with link
 
 // Forms a sort of index of links
 
+ifeval::["{name_platform}" != "Rust"]
 * xref:howtos:analytics-using-sdk.adoc[Analytics] -- Couchbase Analytics Service allows longer running queries over big data, whilst taking advantage of Couchbase’s Multi-Dimensional scaling.
+endif::[]
 // Couchbase also offers xref:home::operational-insights.adoc[Operational Insights], a Real-Time OLAP database for the execution of complex analytical queries and the extraction of timely insights.
 // For this you will need to use xref:home::operational-insights-sdk.adoc[Operational Insights SDKs].
 // Bootstrapping -
 * xref:howtos:concurrent-document-mutations.adoc[CAS] -- Conpare And Swap.
 A value which is altered each time a document is mutated.
 Used in Concurrent Document Mutations for a type of optimistic locking.
-* xref:howtos:sdk-authentication.adoc#certificate-authentication[Cert Auth] -- Certificate Authentication (Capella and xref:{server_version}@server:introduction:editions.adoc[Enterprise Edition] only).
+* xref:howtos:sdk-authentication.adoc#certificate-authentication[Cert Auth] -- Certificate Authentication (Capella and xref:{version-server}@server:introduction:editions.adoc[Enterprise Edition] only).
 A client attempting to access Couchbase Server can present a certificate to the server, allowing the server to check the validity of the certificate.
 If the certificate is valid, the user under whose identity the client is running, and the roles assigned that user, are verified. If the assigned roles are appropriate for the level of access requested to the specified resource, access is granted.
 * xref:howtos:provisioning-cluster-resources.adoc[Cluster Provisioning] -- The primary means for managing clusters is through the Couchbase Web UI which provides an easy to use interface for adding, removing, monitoring and modifying buckets.
@@ -29,26 +31,28 @@ Bucket items can optionally be assigned to different collections according to co
 The transcoder can either reject the data as being unsupported, or convert it into a byte array and a Common Flag.
 Many applications will not need to be aware of transcoders, as the defaults support most standard JSON use cases.
 More advanced transcoding needs can be accomplished if the application implements their own transcoders and serializers.
-* xref:{server_version}@server:learn:clusters-and-availability/intra-cluster-replication.adoc#database-change-protocol[DCP] --
+* xref:{version-server}@server:learn:clusters-and-availability/intra-cluster-replication.adoc#database-change-protocol[DCP] --
 Database Change Protocol (DCP) is the protocol used to stream bucket-level mutations.
 DCP is used for high-speed replication of mutations; to maintain replica vBuckets, incremental MapReduce and spatial views, Global Secondary Indexes (GSIs), XDCR, backups, and external connections.
 This feed is not directly available, and users should look at xref:concept-docs:data-services.adoc#lowest-latency[other low latency alternatives].
 * xref:howtos:health-check.adoc[Diagnostics] -- A diagnostics report just returns whatever current state the client is in.
 This makes it much cheaper than `ping` to call on a regular basis, but does not provide any live insight into network slowness.
 * xref:concept-docs:durability-replication-failure-considerations.adoc[Durability] -- Couchbase Server 6.0 and earlier, with 2.x API versions of the SDK, used Observe style durability; this is still available in most versions of SDK 3.x for working with earlier Server releases.
-All current, supported versions of Couchbase Server offer Server-side xref:{server_version}@server:learn:data/durability.adoc[Durable Writes].
+All current, supported versions of Couchbase Server offer Server-side xref:{version-server}@server:learn:data/durability.adoc[Durable Writes].
 See also _Transactions_, below.
 * Encryption -- see _Field Level Encryption_, below.
 * Extended Attributes -- see _XATTRs_, below.
-* xref:{server_version}@server:learn:services-and-indexes/services/eventing-service.adoc[Eventing] -- The Eventing Service allows functions to be written, saved, and triggered in response to events.
+* xref:{version-server}@server:learn:services-and-indexes/services/eventing-service.adoc[Eventing] -- The Eventing Service allows functions to be written, saved, and triggered in response to events.
 Events include changes made to specified items, and the arrival of scheduled points-in-time.
 There is limited interaction with the Eventing Service from the SDK.
+ifeval::["{name_platform}" != "Rust"]
 * xref:concept-docs:encryption.adoc[Field Level Encryption (FLE)] -- encryption of the field or _value_ in a key-value pair, using a FIPS-140-2 compliant cryptography algorithm.
-* xref:{server_version}@server:learn:services-and-indexes/indexes/global-secondary-indexes.adoc[Global Secondary Indexes (GSI)] --
+endif::[]
+* xref:{version-server}@server:learn:services-and-indexes/indexes/global-secondary-indexes.adoc[Global Secondary Indexes (GSI)] --
 A Global Secondary Index (GSI) supports queries made by the Query Service on attributes within documents.
 Secondary indexes -- which contain a filtered or a full set of keys in a given bucket -- are optional, but increase query efficiency on a bucket.
 GSIs can be created xref:concept-docs:n1ql-query.adoc#indexes[through the SDK], using the {sqlpp} (formerly N1QL) `CREATE INDEX` statement.
-See also xref:{server_version}@server:learn:services-and-indexes/indexes/storage-modes.adoc#memory-optimized-index-storage[Memory-Optimized Index Storage] (MOI).
+See also xref:{version-server}@server:learn:services-and-indexes/indexes/storage-modes.adoc#memory-optimized-index-storage[Memory-Optimized Index Storage] (MOI).
 * xref:howtos:health-check.adoc[Health Check] -- Health Check provides `ping` and `diagnostics` tests for the health of the network and the cluster.
 See under `ping` and `diagnostics` for more information.
 * JSON & non-JSON -- Couchbase Services work with JSON documents (see https://tools.ietf.org/html/rfc8259[rfc8259^]),
@@ -73,7 +77,7 @@ See the separate entries on this page for those three individual items.
 * xref:howtos:health-check.adoc[Ping] -- Ping provides information about the current state of the connections in the Couchbase cluster, by actively polling for the status of the specified services, giving status and latency information for every node reachable.
 In addition to its use as a monitoring tool, a regular `ping` can be used in an environment which does not respect keep alive values for a connection.
 * xref:howtos:n1ql-queries-with-sdk.adoc[Query] -- The Couchbase Query Service uses a SQL-like language for powerful queries across documents.
-* xref:{server_version}@server:learn:security/authorization-overview.adoc#introduction-to-rbac[RBAC] -- Role-Based Access Control allows secure, fine-grained access privileges, assigned to fixed roles.
+* xref:{version-server}@server:learn:security/authorization-overview.adoc#introduction-to-rbac[RBAC] -- Role-Based Access Control allows secure, fine-grained access privileges, assigned to fixed roles.
 The 3.x API allows some user management programmatically from the SDK.
 * xref:howtos:observability-tracing.adoc[Request Tracing] -- The tracing capability allows the SDK to store, aggregate, and potentially forward information about an individual request which can be used for later analysis.
 Information such as the time it took to encode the request and how much time it spent on the wire.
@@ -94,7 +98,7 @@ Sub-Document operations are also atomic, in that if one Sub-Document mutation fa
 // Sync-Gateway (? for awareness, also another possible source of interactions via mobile devices?)
 // Threshold Logging - see Tracing
 // Tracing - vs Response Time Observability vs Threshold Logging
-* xref:{server_version}@server:learn:data/transactions.adoc[Transactions] --
+* xref:{version-server}@server:learn:data/transactions.adoc[Transactions] --
 Distributed ACID Transactions guarantee that multiple documents can be updated atomically.
 * Transcoders -- See _Custom Transcoders_, above.
 * xref:howtos:vector-searching-with-sdk.adoc[Vector Search] -- With Couchbase Vector Search, you can enable fast and highly accurate semantic search, ground LLM responses in relevant data to reduce hallucinations, and enhance or enable use cases like personalized searches in e-commerce and media & entertainment, product recommendations, fraud detection, and reverse image search.

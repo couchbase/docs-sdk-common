@@ -11,7 +11,9 @@
 
 
 From batching and reactive APIs, to unit tests and handling errors.
+// tag::intro[]
 There's plenty that can be done to remove bottlenecks in development and in performance, and this page can be your checklist of areas not to neglect as you develop your app.
+// end::intro[]
 
 
 
@@ -30,7 +32,7 @@ Security is a process, and not just a set of checkboxes -- but there are key are
 // tag::rbac[]
 === Roles and RBAC
 
-Self-managed Couchbase Server uses Role-Based Access Control (RBAC), for applications to restrict _resources_ on a Couchbase cluster to an identified __user__, which is reflected in our managed service (Capella) as a nuanced set of Roles.
+[[users-resources-roles-and-privileges]]Self-managed Couchbase Server uses Role-Based Access Control (RBAC), for applications to restrict _resources_ on a Couchbase cluster to an identified __user__, which is reflected in our managed service (Capella) as a nuanced set of Roles.
 Data security depends in part on only giving access to the minimum amount of data and permissions required to do the job.
 
 
@@ -39,7 +41,7 @@ Data security depends in part on only giving access to the minimum amount of dat
 Couchbase Capella::
 +
 --
-Control programmatic and application-level access to data for each cluster using xref:clusters:manage-database-users.adoc[cluster access credentials].
+Control programmatic and application-level access to data for each cluster using xref:cloud:clusters:manage-database-users.adoc[cluster access credentials].
 Capella offers xref:cloud:clusters:cluster-rbac.adoc#basic-access-credentials[basic access credentials] with predefined read, write, or read/write permissions, and xref:cloud:clusters:cluster-rbac.adoc#advanced-access-credentials[advanced access credentials] with fine-grained privileges and reusable access roles for more precise access control.
 You can choose specific xref:cloud:clusters:data-service/about-buckets-scopes-collections.adoc[buckets, scopes, and collections] for your cluster access credentials to limit access to data.
 
@@ -57,7 +59,9 @@ Once the user is authenticated, an _authorization_ process checks the _roles_ wi
 If one or more of these roles correspond to _privileges_ that permit the user-requested level of resource-access, access is duly granted; otherwise, it is denied.
 
 Users who have been assigned the *Admin* role for the cluster are able to create, edit, and remove users.
+// tag::rbac-user-api[]
 The SDK provides APIs to support these activities.
+// end::rbac-user-api[]
 
 
 All aspects of the Couchbase RBAC system are covered in the section xref:server:learn:security/authorization-overview.adoc[Authorization].
@@ -201,16 +205,20 @@ This will not be more efficient -- for Cluster or for network -- but will comply
 
 == Error Handling
 
-Best practices for error handling in Java depend somewhat upon your choice of API: 
-blocking, asynchronous, or reactive, as covered in the xref:howtos:concurrent-async-apis.adoc[async and reactive API guide].
-// That guide also covers how errors are actually returned (e.g. via `Try`, `Future`, or `Mono`) and handled.
-See also the xref:howtos:error-handling.adoc[error handling guide],
-which covers specific errors, along with a broader look at error handling strategies.
+// tag::error-handling[]
+// tag::error-handling-api[]
+Best practices for error handling in the {name-sdk} depend on the API that you choose.
+For the choices, see the xref:howtos:concurrent-async-apis.adoc[async and batching guide].
+// end::error-handling-api[]
+For specific errors and error handling strategies, see the xref:howtos:error-handling.adoc[error handling guide].
+// end::error-handling[]
 
 
 == Testing
 
+// tag::testing[]
 Integrate developing with the {name-sdk} into your accustomed test framework.
+// end::testing[]
 
 
 
