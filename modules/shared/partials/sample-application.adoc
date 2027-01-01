@@ -39,7 +39,7 @@ xref:{version-server}@server:manage:manage-settings/install-sample-buckets.adoc#
 or the
 xref:{version-server}@server:manage:manage-settings/install-sample-buckets.adoc#install-sample-buckets-with-the-cli[command line].
 You will also need to
-xref:{version-server}@server:fts:fts-searching-from-the-ui.adoc#create-an-index[create a Search Index]
+xref:{version-server}@server:search:create-search-index-ui.adoc[create a Search Index]
 -- Query indexes are taken care of by the Sample Bucket.
 // end::prereq[]
 
