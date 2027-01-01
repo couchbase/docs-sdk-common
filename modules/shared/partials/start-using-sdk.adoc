@@ -23,6 +23,15 @@ For maintainability, each adoc page in each SDK's docs repo to carry a form of t
 {description}
 
 // tag::intro[]
+// tag::learn[]
+In this guide, you learn how to:
+
+* <<installation,Install the {name-sdk}>>.
+* <<connect-to-your-database,Connect to Couchbase Capella or a self-managed Couchbase Server cluster>>.
+* <<create-read-update-delete,Create, read, update, and delete documents>>.
+* <<data-modeling,Organize documents into collections and scopes>>.
+// end::learn[]
+
 Couchbase has a simple interface for creating and modifying records in a document, 
 based upon the *collection* into which the documents are organized.
 You can read more about data modeling <<data-modeling,below>>, 
@@ -54,8 +63,7 @@ after walking through a quick installation.
 // TIP - for those SDKs with all of the tutorials:
 
 // tag::other-tutorials[]
-TIP: This page walks you through a quick installation, and CRUD examples against the Data Service.
-Elsewhere in this section you can find a fully worked-through xref:hello-world:sample-application.adoc[] and,
+TIP: Elsewhere in this section you can find a fully worked-through xref:hello-world:sample-application.adoc[] and,
 for those new to document (NoSQL) databases, our xref:hello-world:student-record-developer-tutorial.adoc[Student Record Tutorial].
 // end::other-tutorials[]
 
