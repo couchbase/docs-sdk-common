@@ -35,8 +35,6 @@ WARNING: Although still maintained and supported for legacy use, Views date from
 
 // may be out of date - needs some re-working
 
-= MapReduce Views
-
 Views are stored in design documents.
 The SDK provides convenient methods to create, retrieve, and remove design documents.
 To set up views, you create design documents that contain one or more view definitions, and then insert the design documents into a bucket.

@@ -12,7 +12,7 @@ The _map_ and _reduce_ functions are stored on the server and written in JavaScr
 
 MapReduce queries can be further customized during query time to allow only a subset (or range) of the data to be returned.
 
-TIP: See the xref:{version-server}@server:learn:views/views-writing.adoc[Incremental MapReduce Views] and xref:7.1@server:learn:views/views-querying.adoc[Querying Data with Views] sections of the general documentation to learn more about views and their architecture.
+TIP: See the xref:{version-server}@server:learn:views/views-writing.adoc[Incremental MapReduce Views] and xref:{version-server}@server:learn:views/views-querying.adoc[Querying Data with Views] sections of the general documentation to learn more about views and their architecture.
 // end::views-intro[]
 
 // tag::example-beer[]
@@ -47,7 +47,7 @@ Although still maintained and supported for legacy use, Views date from the earl
 See our discussion document on xref:concept-docs:data-services.adoc[the best service for you to use].
 
 Note, if you are provisioning Views on Couchbase Server for a legacy application, _they must run on a 
-xref:{server_version}@server:learn:buckets-memory-and-storage/storage-engines.adoc#couchstore[couchstore] bucket_.
+xref:{version-server}@server:learn:buckets-memory-and-storage/storage-engines.adoc#couchstore[couchstore] bucket_.
 ====
 // end::deprecate[]
 
@@ -61,6 +61,6 @@ Use our xref:howtos:n1ql-queries-with-sdk.adoc[Query Service] if you are startin
 We will maintain support for Views in the SDKs for so long as it can be used with a supported version of Couchbase Server.
 
 Note, if you are provisioning Views on Couchbase Server for a legacy application, _they must run on a 
-xref:{server_version}@server:learn:buckets-memory-and-storage/storage-engines.adoc#couchstore[couchstore] bucket_.
+xref:{version-server}@server:learn:buckets-memory-and-storage/storage-engines.adoc#couchstore[couchstore] bucket_.
 ====
 // end::deprecate2[]
