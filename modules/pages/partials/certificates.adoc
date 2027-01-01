@@ -17,7 +17,7 @@ This is covered extensively in:
 * The xref:{version-server}@server:manage:manage-security/manage-certificates.adoc[Certificate Management Overview]...
 * ... and xref:{version-server}@server:manage:manage-security/configure-server-certificates.adoc[Certificate Configuration] pages.
 
-As well as our practical guide to xref:howtos:sdk-authentication.adoc#certificate-authentication.adoc[authenticating an SDK client against Couchbase Server by certificate].
+As well as our practical guide to xref:howtos:sdk-authentication.adoc#certificate-authentication[authenticating an SDK client against Couchbase Server by certificate].
 
 
 == TLS
