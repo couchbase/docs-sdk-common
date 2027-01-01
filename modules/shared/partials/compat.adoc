@@ -470,7 +470,7 @@ KV Range Scan for querying documents through the Data Service, even if you don't
 Transactions now implemented as a native library in all SDKs (except libcouchbase).
 
 *SDK API 3.4*: Introduced support for ARM v8 on Ubuntu 20.04, Transactions on Spring Data Couchbase, and compatibility with running in serverless environments, such as AWS λ.
-The `couchbase2://` connection string was introduced in Go 2.7, Java 3.5, Kotlin 1.2, and Scala 1.5, for Cloud Native Gateway with xref:operator::overview.adoc[Couchbase Autonomous Operator] (from CAO 2.6.1).
+The `couchbase2://` connection string was introduced in Go 2.7, Java 3.5, Kotlin 1.2, and Scala 1.5, for Cloud Native Gateway with xref:operator::overview.adoc[Couchbase Kubernetes Operator] (from Operator 2.6.1).
 
 *SDK API 3.3*: Introduced alongside Couchbase Server 7.1,
 adds Management API for Eventing and Index Management for Scopes & Collections;
