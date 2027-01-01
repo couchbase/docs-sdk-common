@@ -187,7 +187,79 @@ These models define the expected data structure using JSON schema and are extrem
 // end::models[]
 
 
+// tag::quick-start[]
+== Quick Start
+
+Fetch the https://github.com/couchbaselabs/{travel-sample-git-project}[Couchbase {name-sdk} travel-sample Application REST Backend] from GitHub:
+
+[source,console,subs="+attributes"]
+----
+git clone https://github.com/couchbaselabs/{travel-sample-git-project}.git
+cd {travel-sample-git-project}
+----
+
+With https://docs.docker.com/get-docker/[Docker] installed, you should now be able to run a bare-bones copy of Couchbase Server, load the travel-sample, add indexes, install the sample-application and its frontend, all by running a single command:
+
+[source,console]
+----
+docker-compose --profile local up
+----
+// end::quick-start[]
 
 
+// tag::bring-your-own[]
+== Running the code against your own development Couchbase server.
+
+For Couchbase Server {version-server}, make sure that you have at least one node each of data; query; index; and search.
+For a development box, mixing more than one of these on a single node (given enough memory resources) is perfectly acceptable.
+
+If you have yet to install Couchbase Server in your development environment
+xref:{version-server}@server:getting-started:do-a-quick-install.adoc[start here].
+
+Then load up the Travel Sample Bucket, using either the
+xref:{version-server}@server:manage:manage-settings/install-sample-buckets.adoc#install-sample-buckets-with-the-ui[Web interface]
+or the
+xref:{version-server}@server:manage:manage-settings/install-sample-buckets.adoc#install-sample-buckets-with-the-cli[command line].
+You will also need to
+xref:{version-server}@server:search:create-search-index-ui.adoc[create a Search Index]
+-- Query indexes are taken care of by the Sample Bucket.
+
+See the README at https://github.com/couchbaselabs/{travel-sample-git-project} for full details of how to run and tweak the {name-sdk} travel-sample app.
+// end::bring-your-own[]
 
 
+// tag::using[]
+== Using the Sample App
+
+image::sdk:shared:Travel-Sample-Register.png[]
+
+Give yourself a username and password and click *Register*.
+
+You can now try out searching for flights, booking flights, and searching for hotels.
+You can see which Couchbase SDK operations are being executed by clicking the red bar at the bottom of the screen:
+
+image::sdk:shared:Couchbase-Query-Bar.png[]
+// end::using[]
+
+
+// tag::overview[]
+== Sample App Overview
+
+The sample application runs 3 docker containers which contain the following:
+
+* The frontend -- a Vue web app which communicates with the backend via an API.
+* The backend -- a Python web app which contains the SDK code to communicate with Couchbase Server.
+* The database -- a one node cluster containing the travel sample Bucket and requisite indexes.
+
+image::sdk:shared:travel-sample-app-overview.png[]
+
+The API implements a different endpoint for each of the app's features. You can explore the API here in read-only mode, or once you are running the application, at the `localhost:8080/apidocs` endpoint.
+
+swagger_ui::https://raw.githubusercontent.com/couchbaselabs/{travel-sample-git-project}/HEAD/swagger.json[]
+
+// end::overview[]
+
+
+// tag::rest-api[]
+// PLACEHOLDER - Remove when DOC-10964 is completed
+// end::rest-api[]
