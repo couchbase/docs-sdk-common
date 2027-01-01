@@ -39,7 +39,7 @@ Data security depends in part on only giving access to the minimum amount of dat
 Couchbase Capella::
 +
 --
-Control programmatic and application-level access to data for each cluster using xref:clusters:manage-database-users.adoc[cluster access credentials].
+Control programmatic and application-level access to data for each cluster using xref:cloud:clusters:manage-database-users.adoc[cluster access credentials].
 Capella offers xref:cloud:clusters:cluster-rbac.adoc#basic-access-credentials[basic access credentials] with predefined read, write, or read/write permissions, and xref:cloud:clusters:cluster-rbac.adoc#advanced-access-credentials[advanced access credentials] with fine-grained privileges and reusable access roles for more precise access control.
 You can choose specific xref:cloud:clusters:data-service/about-buckets-scopes-collections.adoc[buckets, scopes, and collections] for your cluster access credentials to limit access to data.
 

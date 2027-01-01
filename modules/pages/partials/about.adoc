@@ -57,8 +57,10 @@ For many languages, you will also access this from your chosen IDE.
 * xref:hello-world:start-using-sdk.adoc[Hello World]
 
 The Getting Started section contains tutorial pages -- in intention, if not always in style -- 
-covering xref:hello-world:start-using-sdk.adoc[how to install and start using] the SDK, 
-as well as a longer xref:hello-world:sample-application.adoc[Sample Application] (which is not present for _every_ SDK).
+covering xref:hello-world:start-using-sdk.adoc[how to install and start using] the SDK.
+ifeval::["{name_platform}" != "Rust"]
+See also the longer xref:hello-world:sample-application.adoc[Sample Application].
+endif::[]
 
 It also contains information on connecting to the database, and a section of troubleshooting information for when the application code is remote from the database -- 
 such as developing an app on your laptop, with the Cluster in the Cloud Service Provider's Zone some distance away -- 
@@ -76,7 +78,9 @@ Our introduction suggests key areas to consider when scaling up your app.
 This section also contains details of interacting with our super fast xref:howtos:kv-operations.adoc[Data Service], 
 bandwidth-saving xref:howtos:subdocument-operations.adoc[Sub-Document APIs], 
 and xref:concept-docs:compression.adoc[compression], 
+ifeval::["{name_platform}" != "Rust"]
 xref:howtos:encrypting-using-sdk.adoc[Field-Level Encryption], 
+endif::[]
 and xref:concept-docs:nonjson.adoc[working with non-JSON data].
 
 
@@ -88,10 +92,17 @@ For developers with an RDBMS, Couchbase's SQL implementation, {sqlpp}, makes que
 But don't be so quick to jump straight to {sqlpp} -- assess your use case carefully.
 
 In addition to xref:howtos:n1ql-queries-with-sdk.adoc[{sqlpp} queries], 
+ifeval::["{name_platform}" != "Rust"]
 and longer running xref:howtos:analytics-using-sdk.adoc[analytics queries] (OLAP) queries, 
+endif::[]
 and a xref:howtos:full-text-searching-with-sdk.adoc[Search Service]
 (which includes xref:howtos:vector-searching-with-sdk.adoc[Vector Search]), 
-you can quickly access data where you know keys or xref:howtos:kv-range-scan.adoc[key ranges], 
+ifeval::["{name_platform}" != "Rust"]
+you can quickly access data where you know keys or xref:howtos:kv-operations.adoc#kv-range-scan[key ranges], 
+endif::[]
+ifeval::["{name_platform}" == "Rust"]
+you can quickly access data where you know keys, 
+endif::[]
 and this can be substantially quicker, thanks to the Data Service's speedy binary protocol.
 
 
@@ -148,7 +159,9 @@ This section covers the available management APIs in the SDK.
 
 A section on those non-programmatic considerations -- 
 xref:project-docs:compatibility.adoc[compatibility guides], 
+ifeval::["{name_platform}" != "Rust"]
 xref:project-docs:migrating-sdk-code-to-3.n.adoc[migration], 
+endif::[]
 xref:project-docs:third-party-integrations.adoc[third party integrations], 
 xref:project-docs:sdk-licenses.adoc[licensing],
  and xref:project-docs:sdk-release-notes.adoc[release notes].

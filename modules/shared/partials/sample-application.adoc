@@ -23,7 +23,7 @@ After you have loaded the travel-sample bucket in your database, you can run thi
 
 . How to create, read, update, and delete documents using xref:howto:kv-operations[Key-Value operations].
 KV operations are unique to Couchbase and provide super fast (under millisecond) operations.
-. How to write simple parametrized xref:howtos:n1ql-queries-with-sdk.html[{sqlpp} queries] using the built-in travel-sample bucket.
+. How to write simple parametrized xref:howtos:n1ql-queries-with-sdk.adoc[{sqlpp} queries] using the built-in travel-sample bucket.
 
 This documentation -- and a number of other useful developer tutorials --
 can be found on the {dev-portal-link}[Couchbase Developer Portal].
@@ -125,7 +125,7 @@ The routes collection connects the airports and airlines as seen in the figure b
 We use these connections in the quickstart to generate airports that are directly connected and airlines connecting to a destination airport.
 Note that these are just examples to highlight how you can use {sqlpp} queries to join the collections.
 
-image::ref:image$travel_sample_data_model.png[travel-sample data model]
+image::{version-common}@sdk:shared:travel_sample_data_model.png[travel-sample data model]
 // end::data-model[]
 
 
@@ -145,11 +145,11 @@ If you would like to add another entity to the APIs, these are the steps to foll
 === Running Self-Managed Couchbase Cluster
 
 
-// tag::self-managedl[]
-If you are running this quickstart with a self-managed Couchbase cluster, you need to [load](https://docs.couchbase.com/server/current/manage/manage-settings/install-sample-buckets.html) the travel-sample data bucket in your cluster and generate the credentials for the bucket.
+// tag::self-managed[]
+If you are running this quickstart with a self-managed Couchbase cluster, you need to https://docs.couchbase.com/server/current/manage/manage-settings/install-sample-buckets.html[load] the travel-sample data bucket in your cluster and generate the credentials for the bucket.
 
 You need to update the connection string and the credentials in the `application.properties` file in the `src/main/resources` folder.
-// end::self-managedl[]
+// end::self-managed[]
 
 
 
