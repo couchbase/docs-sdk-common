@@ -1,0 +1,21 @@
+// tag::intro[]
+By default, a query reads documents from their active copies.
+If a node is unavailable, a query that needs documents from that node can return an error.
+
+You can allow a query to read from replicas instead.
+The Query Service still reads the active copy first, and uses a replica when the active copy is unavailable.
+// end::intro[]
+
+
+// tag::details[]
+A replica might not have the latest changes to a document.
+Do not use this option for queries that need consistent results.
+
+* The cluster must run Couchbase Server 7.6 or later, and the bucket must have at least 1 replica.
+* The option applies to `SELECT` statements that are not in a transaction.
+* If you do not set the option, the cluster's own setting applies.
+By default, that setting does not turn on read from replica.
+* If read from replica is set to `off` on the cluster, the option does not turn it on.
+
+For more information, see xref:{version-server}@server:n1ql:n1ql-manage/query-settings.adoc#use_replica_req[`use_replica`] in the Server docs.
+// end::details[]
