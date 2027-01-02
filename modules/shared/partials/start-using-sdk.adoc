@@ -298,6 +298,7 @@ You'll see examples later of how to better handle a `Try`, but for simplicity he
 
 // tag::deeper-conn[]
 For a deeper look at connection options, read xref:howtos:managing-connections.adoc[].
+For the format of a connection string, and the address to use, see xref:server:guides:connection-strings.adoc[Connection Strings and Network Addresses].
 
 TIP: The connection code for getting started uses the Administrator password that you were given during set up.
 In any production app you should create a role restricted to the permissions needed for your app -- 
