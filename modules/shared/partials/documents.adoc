@@ -152,8 +152,8 @@ In Couchbase, documents are stored with their IDs.
 Retrieving a document via its ID is the simplest and quickest operation in Couchbase.
 
 ....
->>> result = cb.get('docid')
->>> print result.value
+>>> result = collection.get('docid')
+>>> print(result.value)
 {'json': 'value'}
 ....
 
