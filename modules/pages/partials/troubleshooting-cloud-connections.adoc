@@ -187,6 +187,7 @@ couchbases://private-endpoint.<id>.cloud.couchbase.com?network=external
 
 If your connection string already has parameters, add the network with `&` in place of `?`.
 For more about connection strings and alternate addresses, see xref:howtos:managing-connections.adoc[Managing Connections].
+For how clients select a network, see xref:cloud:guides:connection-strings.adoc#networks[Internal and External Addresses].
 
 
 [#collecting-debug-logs]
